@@ -3,49 +3,57 @@
 @tailwind utilities;
 
 @layer base {
+  /* Everforest dark — used as the single source of truth for CSS-variable
+     consumers (shadcn/ui components, cinematic-hero bg-background, etc.) */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --radius: 0.5rem;
+    --background:            205 13% 20%;   /* #2D353B */
+    --foreground:             41 30% 75%;   /* #D3C6AA */
+    --card:                  205 11% 24%;   /* #374145 */
+    --card-foreground:        41 30% 75%;
+    --popover:               205 11% 24%;
+    --popover-foreground:     41 30% 75%;
+    --primary:                90 28% 63%;   /* #A7C080 everforest green */
+    --primary-foreground:    205 13% 20%;
+    --secondary:             202 11% 31%;   /* #475258 */
+    --secondary-foreground:   41 30% 75%;
+    --muted:                 205 11% 24%;
+    --muted-foreground:      142  5% 61%;   /* #9DA9A0 */
+    --accent:                134 29% 63%;   /* #83C092 aqua */
+    --accent-foreground:     205 13% 20%;
+    --destructive:           359 60% 70%;   /* #E67E80 */
+    --destructive-foreground: 41 30% 75%;
+    --border:                202 11% 31%;   /* #475258 */
+    --input:                 202 11% 31%;
+    --ring:                   90 28% 63%;   /* #A7C080 */
+    --radius:                0.5rem;
+
+    /* Used by cinematic-hero's GSAP-injected CSS */
+    --color-foreground: #D3C6AA;
   }
 
+  /* Mirror dark-mode vars to the same palette so next-themes dark-class
+     users also get everforest. */
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --background:            205 13% 20%;
+    --foreground:             41 30% 75%;
+    --card:                  205 11% 24%;
+    --card-foreground:        41 30% 75%;
+    --popover:               205 11% 24%;
+    --popover-foreground:     41 30% 75%;
+    --primary:                90 28% 63%;
+    --primary-foreground:    205 13% 20%;
+    --secondary:             202 11% 31%;
+    --secondary-foreground:   41 30% 75%;
+    --muted:                 205 11% 24%;
+    --muted-foreground:      142  5% 61%;
+    --accent:                134 29% 63%;
+    --accent-foreground:     205 13% 20%;
+    --destructive:           359 60% 70%;
+    --destructive-foreground: 41 30% 75%;
+    --border:                202 11% 31%;
+    --input:                 202 11% 31%;
+    --ring:                   90 28% 63%;
+    --color-foreground: #D3C6AA;
   }
 }
 
@@ -67,32 +75,102 @@ body {
   overflow-x: hidden;
 }
 
-/* Updated scrollbar for Dracula theme */
+/* Everforest scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #1a1625;
+  background: #1E2326;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #bd93f9;
+  background: #A7C080;
   border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff79c6;
+  background: #83C092;
 }
 
-/* Updated glassmorphism for Dracula theme */
+/* Glassmorphism — everforest tint */
 .glass {
   backdrop-filter: blur(12px);
-  background: rgba(26, 22, 37, 0.3);
-  border: 1px solid rgba(189, 147, 249, 0.3);
+  background: rgba(45, 53, 59, 0.45);
+  border: 1px solid rgba(167, 192, 128, 0.25);
 }
 
 .glass-hover:hover {
-  background: rgba(189, 147, 249, 0.1);
-  border-color: rgba(189, 147, 249, 0.3);
+  background: rgba(167, 192, 128, 0.1);
+  border-color: rgba(167, 192, 128, 0.3);
+}
+
+/* ─── GlowCard / spotlight-card ─── */
+[data-glow]::before,
+[data-glow]::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: calc(var(--border-size) * -1);
+  border: var(--border-size) solid transparent;
+  border-radius: calc(var(--radius) * 1px);
+  background-attachment: fixed;
+  background-size:
+    calc(100% + (2 * var(--border-size)))
+    calc(100% + (2 * var(--border-size)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  mask:
+    linear-gradient(transparent, transparent),
+    linear-gradient(white, white);
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+}
+
+[data-glow]::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(var(--hue, 82) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 50) * 1%) / var(--border-spot-opacity, 1)),
+    transparent 100%
+  );
+  filter: brightness(2);
+}
+
+[data-glow]::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(0 100% 100% / var(--border-light-opacity, 0.5)),
+    transparent 100%
+  );
+}
+
+[data-glow] [data-glow] {
+  position: absolute;
+  inset: 0;
+  will-change: filter;
+  opacity: var(--outer, 1);
+  border-radius: calc(var(--radius) * 1px);
+  border-width: calc(var(--border-size) * 20);
+  filter: blur(calc(var(--border-size) * 10));
+  background: none;
+  pointer-events: none;
+  border: none;
+}
+
+[data-glow] > [data-glow]::before {
+  inset: -10px;
+  border-width: 10px;
+}
+
+/* Shimmer utility for loading / hover states */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 192, 128, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
 }

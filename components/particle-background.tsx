@@ -33,7 +33,7 @@ export function ParticleBackground() {
         vx: (Math.random() - 0.5) * 0.5,
         vy: (Math.random() - 0.5) * 0.5,
         size: Math.random() * 2 + 1,
-        opacity: Math.random() * 0.5 + 0.2,
+        opacity: Math.random() * 0.4 + 0.15,
       })
     }
     particlesRef.current = newParticles
@@ -50,15 +50,12 @@ export function ParticleBackground() {
     const mousePos = mousePosRef.current
 
     particles.forEach((particle) => {
-      // Update position
       particle.x += particle.vx
       particle.y += particle.vy
 
-      // Bounce off edges
       if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1
       if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1
 
-      // Mouse interaction
       const dx = mousePos.x - particle.x
       const dy = mousePos.y - particle.y
       const distance = Math.sqrt(dx * dx + dy * dy)
@@ -69,14 +66,14 @@ export function ParticleBackground() {
         particle.vy += (dy / distance) * force * 0.01
       }
 
+      // Everforest green particles
       ctx.beginPath()
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(189, 147, 249, ${particle.opacity})`
+      ctx.fillStyle = `rgba(167, 192, 128, ${particle.opacity})`
       ctx.fill()
 
-      // Draw connections
       particles.forEach((otherParticle) => {
-        if (particle.id >= otherParticle.id) return // Avoid duplicate lines
+        if (particle.id >= otherParticle.id) return
 
         const dx = particle.x - otherParticle.x
         const dy = particle.y - otherParticle.y
@@ -86,7 +83,8 @@ export function ParticleBackground() {
           ctx.beginPath()
           ctx.moveTo(particle.x, particle.y)
           ctx.lineTo(otherParticle.x, otherParticle.y)
-          ctx.strokeStyle = `rgba(255, 121, 198, ${0.1 * (1 - distance / 80)})`
+          // Everforest aqua connection lines
+          ctx.strokeStyle = `rgba(131, 192, 146, ${0.08 * (1 - distance / 80)})`
           ctx.lineWidth = 0.5
           ctx.stroke()
         }
@@ -113,24 +111,16 @@ export function ParticleBackground() {
       mousePosRef.current = { x: e.clientX, y: e.clientY }
     }
 
-    const handleResize = () => {
-      resizeCanvas()
-    }
-
-    // Initial setup
     resizeCanvas()
     animate()
 
-    // Event listeners
     window.addEventListener("mousemove", handleMouseMove)
-    window.addEventListener("resize", handleResize)
+    window.addEventListener("resize", resizeCanvas)
 
     return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
-      }
+      if (animationRef.current) cancelAnimationFrame(animationRef.current)
       window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("resize", handleResize)
+      window.removeEventListener("resize", resizeCanvas)
     }
   }, [createParticles, animate])
 

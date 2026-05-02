@@ -2,73 +2,50 @@
 
 import { motion } from "framer-motion"
 import { Code2, Wrench, BookOpen, Package } from "lucide-react"
+import { BentoGrid, type BentoItem } from "@/components/ui/bento-grid"
 
-const skills = [
-  // Languages
-  { name: "Java", category: "language" },
-  { name: "Python", category: "language" },
-  { name: "C/C++", category: "language" },
-  { name: "SQL (Postgres)", category: "language" },
-  { name: "JavaScript", category: "language" },
-  { name: "TypeScript", category: "language" },
-  { name: "HTML/CSS", category: "language" },
-  { name: "Lua", category: "language" },
-  { name: "Embedded C", category: "language" },
-
-  // Frameworks
-  { name: "React", category: "framework" },
-  { name: "Node.js", category: "framework" },
-  { name: "Django", category: "framework" },
-  { name: "FastAPI", category: "framework" },
-
-  // Developer Tools
-  { name: "Git", category: "tools" },
-  { name: "Docker", category: "tools" },
-  { name: "Excel", category: "tools" },
-  { name: "Jupyter", category: "tools" },
-  { name: "MongoDB", category: "tools" },
-  { name: "Anaconda", category: "tools" },
-  { name: "WSL", category: "tools" },
-  { name: "Nvim", category: "tools" },
-  { name: "Matlab", category: "tools" },
-  { name: "AWS", category: "tools" },
-  { name: "LLAMA", category: "tools" },
-  { name: "Arduino", category: "tools" },
-  { name: "Raspberry Pi", category: "tools" },
-
-  // Libraries
-  { name: "Pandas", category: "library" },
-  { name: "NumPy", category: "library" },
-  { name: "Matplotlib", category: "library" },
-  { name: "PyTorch", category: "library" },
-  { name: "scikit-learn", category: "library" },
-  { name: "TensorFlow", category: "library" },
-]
-
-const categories = [
+const bentoItems: BentoItem[] = [
   {
-    id: "language",
-    name: "Languages",
-    icon: Code2,
-    gradient: "from-purple-primary to-purple-accent",
+    title: "Languages",
+    description: "Core programming and query languages",
+    icon: <Code2 className="w-4 h-4 text-dracula-green" />,
+    status: "9 skills",
+    colSpan: 2,
+    hasPersistentHover: true,
+    glowColor: "green",
+    tagStyle: "bg-dracula-green/10 border-dracula-green/25 text-dracula-green hover:bg-dracula-green/20 hover:border-dracula-green/50",
+    tags: ["Java", "Python", "C/C++", "SQL (Postgres)", "JavaScript", "TypeScript", "HTML/CSS", "Lua", "Embedded C"],
   },
   {
-    id: "framework",
-    name: "Frameworks",
-    icon: Package,
-    gradient: "from-purple-light to-purple-primary",
+    title: "Frameworks",
+    description: "Web and backend development frameworks",
+    icon: <Package className="w-4 h-4 text-dracula-cyan" />,
+    status: "4 skills",
+    colSpan: 1,
+    glowColor: "blue",
+    tagStyle: "bg-dracula-cyan/10 border-dracula-cyan/25 text-dracula-cyan hover:bg-dracula-cyan/20 hover:border-dracula-cyan/50",
+    tags: ["React", "Node.js", "Django", "FastAPI"],
   },
   {
-    id: "tools",
-    name: "Developer Tools",
-    icon: Wrench,
-    gradient: "from-purple-accent to-purple-violet",
+    title: "Developer Tools",
+    description: "Platforms, infrastructure, and dev environments",
+    icon: <Wrench className="w-4 h-4 text-dracula-yellow" />,
+    status: "13 skills",
+    colSpan: 2,
+    hasPersistentHover: true,
+    glowColor: "orange",
+    tagStyle: "bg-dracula-yellow/10 border-dracula-yellow/25 text-dracula-yellow hover:bg-dracula-yellow/20 hover:border-dracula-yellow/50",
+    tags: ["Git", "Docker", "Excel", "Jupyter", "MongoDB", "Anaconda", "WSL", "Nvim", "Matlab", "AWS", "LLAMA", "Arduino", "Raspberry Pi"],
   },
   {
-    id: "library",
-    name: "Libraries",
-    icon: BookOpen,
-    gradient: "from-purple-lavender to-purple-light",
+    title: "Libraries",
+    description: "Data science and machine learning libraries",
+    icon: <BookOpen className="w-4 h-4 text-dracula-purple" />,
+    status: "6 skills",
+    colSpan: 1,
+    glowColor: "purple",
+    tagStyle: "bg-dracula-purple/10 border-dracula-purple/25 text-dracula-purple hover:bg-dracula-purple/20 hover:border-dracula-purple/50",
+    tags: ["Pandas", "NumPy", "Matplotlib", "PyTorch", "scikit-learn", "TensorFlow"],
   },
 ]
 
@@ -77,13 +54,13 @@ export function SkillsSection() {
     <section id="skills" className="py-12 md:py-20 px-4">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-dracula-purple to-dracula-pink bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-dracula-green to-dracula-cyan bg-clip-text text-transparent">
             Skills & Technologies
           </h2>
           <p className="text-lg md:text-xl text-dracula-foreground/70">
@@ -91,58 +68,14 @@ export function SkillsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {categories.map((category, categoryIndex) => {
-            const Icon = category.icon
-            const categorySkills = skills.filter((skill) => skill.category === category.id)
-
-            return (
-              <motion.div
-                key={category.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
-                viewport={{ once: true }}
-                className="backdrop-blur-lg bg-dracula-current/50 border border-dracula-purple/30 rounded-2xl p-4 md:p-6 hover:border-dracula-pink hover:shadow-lg hover:shadow-dracula-purple/20 transition-all duration-300"
-              >
-                {/* Category Header */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={`p-3 rounded-lg bg-gradient-to-br ${category.gradient} bg-opacity-20`}>
-                    <Icon className="w-6 h-6 text-dracula-foreground" />
-                  </div>
-                  <h3 className="text-lg md:text-xl font-bold text-dracula-foreground">{category.name}</h3>
-                </div>
-
-                {/* Skills List */}
-                <div className="flex flex-wrap gap-2">
-                  {categorySkills.map((skill, skillIndex) => (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3, delay: skillIndex * 0.05 }}
-                      viewport={{ once: true }}
-                      whileHover={{
-                        scale: 1.05,
-                        backgroundColor: "rgba(189, 147, 249, 0.2)",
-                      }}
-                      className="px-3 py-1.5 rounded-full bg-dracula-bg/50 border border-dracula-purple/30 hover:border-dracula-pink transition-all cursor-default"
-                    >
-                      <span className="text-xs md:text-sm text-dracula-foreground/90 font-medium">{skill.name}</span>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Skill Count Badge */}
-                <div className="mt-6 pt-4 border-t border-dracula-purple/30">
-                  <span className="text-xs text-dracula-comment">
-                    {categorySkills.length} {categorySkills.length === 1 ? "skill" : "skills"}
-                  </span>
-                </div>
-              </motion.div>
-            )
-          })}
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
+          viewport={{ once: true }}
+        >
+          <BentoGrid items={bentoItems} />
+        </motion.div>
       </div>
     </section>
   )

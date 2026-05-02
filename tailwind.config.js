@@ -23,52 +23,56 @@ module.exports = {
         glass: "12px",
       },
       colors: {
+        // Everforest dark palette — kept under the "dracula" key so all
+        // existing component class names (dracula-bg, dracula-purple, …)
+        // continue to work without any changes.
         dracula: {
-          bg: "#1a1625",
-          darker: "#0d0a12",
-          current: "#2a2438",
-          selection: "#44475a",
-          foreground: "#f8f8f2",
-          comment: "#6272a4",
-          cyan: "#8be9fd",
-          green: "#50fa7b",
-          orange: "#ffb86c",
-          pink: "#ff79c6",
-          purple: "#bd93f9",
-          red: "#ff5555",
-          yellow: "#f1fa8c",
+          bg:         "#2D353B",   // everforest hard-dark bg
+          darker:     "#1E2326",   // everforest darkest
+          current:    "#374145",   // everforest bg1 / panel
+          selection:  "#475258",   // everforest bg3 / hover
+          foreground: "#D3C6AA",   // everforest fg
+          comment:    "#9DA9A0",   // everforest grey2
+          cyan:       "#83C092",   // everforest aqua
+          green:      "#A7C080",   // everforest green
+          orange:     "#E69875",   // everforest orange
+          pink:       "#E67E80",   // everforest red (warm accent)
+          purple:     "#D699B6",   // everforest purple
+          red:        "#E67E80",   // everforest red
+          yellow:     "#DBBC7F",   // everforest yellow
+          blue:       "#7FBBB3",   // everforest blue
         },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
+        border:     "hsl(var(--border))",
+        input:      "hsl(var(--input))",
+        ring:       "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
+          DEFAULT:    "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
+          DEFAULT:    "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
+          DEFAULT:    "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
+          DEFAULT:    "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
+          DEFAULT:    "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
+          DEFAULT:    "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
+          DEFAULT:    "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
       },
@@ -80,16 +84,31 @@ module.exports = {
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+          to:   { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
           from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+          to:   { height: "0" },
+        },
+        shimmer: {
+          "0%":   { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        "float-y": {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%":      { transform: "translateY(-8px)" },
+        },
+        "glow-pulse": {
+          "0%, 100%": { opacity: "0.6" },
+          "50%":      { opacity: "1" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "accordion-up":   "accordion-up 0.2s ease-out",
+        shimmer:          "shimmer 2.5s linear infinite",
+        "float-y":        "float-y 3s ease-in-out infinite",
+        "glow-pulse":     "glow-pulse 2s ease-in-out infinite",
       },
     },
   },
