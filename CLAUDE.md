@@ -1,7 +1,21 @@
 # Portfolio: agent rules
 
 All code here is written by AI. The owner reviews previews and decides; he does not edit code.
-Read docs/BRIEF.md before any task. Read package.json to learn the stack and commands.
+Read docs/BRIEF.md before any task.
+
+## Stack and commands
+- Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3, shadcn/ui (Radix),
+  Framer Motion and GSAP. Contact form uses EmailJS. No test suite.
+- Package manager is pnpm 10 (pnpm-lock.yaml). Never use npm or yarn to install.
+  If pnpm is not installed, use `npx pnpm@10 <command>`.
+- Install: `pnpm install --frozen-lockfile`. Dev: `pnpm dev`. Build: `pnpm build`. Serve: `pnpm start`.
+- Typecheck: `pnpm exec tsc --noEmit`, after a build. The build ignores type errors, so run it
+  separately. Known error: components/particle-background.tsx line 19. Add no new ones.
+- Lint: `pnpm lint` does not work yet; ESLint is not installed or configured. Say so in reports.
+- The build needs NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID and
+  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY. If they are missing, set placeholders in the shell for that
+  command only; the contact form will not send with them.
+- CI (.github/workflows/quality.yml) runs the build, plus a report-only typecheck, on every PR.
 
 ## Workflow
 1. Plan first. Wait for approval on anything that changes design, structure or dependencies.
