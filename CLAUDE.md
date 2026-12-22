@@ -9,11 +9,10 @@ Read docs/BRIEF.md before any task.
 - Package manager is pnpm 10 (pnpm-lock.yaml). Never use npm or yarn to install.
   If pnpm is not installed, use `npx pnpm@10 <command>`.
 - Install: `pnpm install --frozen-lockfile`. Dev: `pnpm dev`. Build: `pnpm build`. Serve: `pnpm start`.
-- Typecheck: `pnpm exec tsc --noEmit`, after a build. The build ignores type errors, so run it
-  separately. Known error: components/particle-background.tsx line 19. Add no new ones.
-- Lint: `pnpm lint` does not work yet; ESLint is not installed or configured. Say so in reports.
+- Typecheck: `pnpm typecheck`, after a build. The build ignores type errors, so run it separately.
+- Lint: `pnpm lint` (ESLint 9 with the Next.js rules, eslint.config.mjs). Errors fail; add no new warnings.
 - The build needs no environment variables.
-- CI (.github/workflows/quality.yml) runs the build, plus a report-only typecheck, on every PR.
+- CI (.github/workflows/quality.yml) runs lint, build and typecheck on every PR. All three must pass.
 
 ## Workflow
 1. Plan first. Wait for approval on anything that changes design, structure or dependencies.
