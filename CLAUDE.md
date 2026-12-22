@@ -1,0 +1,25 @@
+# Portfolio: agent rules
+
+All code here is written by AI. The owner reviews previews and decides; he does not edit code.
+Read docs/BRIEF.md before any task. Read package.json to learn the stack and commands.
+
+## Workflow
+1. Plan first. Wait for approval on anything that changes design, structure or dependencies.
+2. Never commit to main. One branch and one PR per phase.
+3. Verify before saying "done": lint, typecheck, build, then open the site with Playwright,
+   screenshot at 375, 768 and 1440 px in light and dark, look at the images, fix problems.
+4. Report in plain English: what changed, what to check on the preview, what is unverified.
+
+## Quality bar
+- Lighthouse (mobile): 95+ in performance, accessibility, best practices, SEO.
+- WCAG 2.2 AA, full keyboard use, respects prefers-reduced-motion.
+- No layout shift, no console errors, no broken links.
+- One type scale, one spacing scale, colours as tokens.
+
+## Truth
+- Never invent projects, metrics, employers, dates or testimonials.
+  Missing content: ask, or leave it out.
+
+## Safety
+- Never read or commit .env files or secrets.
+- Ask before adding a dependency, deleting a page or changing a public URL.
