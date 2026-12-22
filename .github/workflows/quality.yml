@@ -8,11 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: 1
-      # The build fails if these are unset (lib/emailjs.ts). Placeholders are enough
-      # to build; the real values live in the hosting settings, never here.
-      NEXT_PUBLIC_EMAILJS_SERVICE_ID: ci-placeholder
-      NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ci-placeholder
-      NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ci-placeholder
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
