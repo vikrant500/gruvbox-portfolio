@@ -1,0 +1,31 @@
+# Next.js 15 site, pnpm with a committed pnpm-lock.yaml
+name: quality
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      # The build fails if these are unset (lib/emailjs.ts). Placeholders are enough
+      # to build; the real values live in the hosting settings, never here.
+      NEXT_PUBLIC_EMAILJS_SERVICE_ID: ci-placeholder
+      NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ci-placeholder
+      NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # Runs after the build, which generates Next's types. Report-only until the
+      # existing error in components/particle-background.tsx is fixed; then remove
+      # continue-on-error. (next.config.mjs makes the build itself skip type errors.)
+      - name: Typecheck (report only)
+        run: pnpm exec tsc --noEmit
+        continue-on-error: true
+      # No lint step yet: ESLint is not installed or configured.
+      # Add `pnpm lint` here once it is.
