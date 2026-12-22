@@ -15,12 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm build
-      # Runs after the build, which generates Next's types. Report-only until the
-      # existing error in components/particle-background.tsx is fixed; then remove
-      # continue-on-error. (next.config.mjs makes the build itself skip type errors.)
-      - name: Typecheck (report only)
-        run: pnpm exec tsc --noEmit
-        continue-on-error: true
-      # No lint step yet: ESLint is not installed or configured.
-      # Add `pnpm lint` here once it is.
+      # After the build, which generates Next's types. next.config.mjs makes the
+      # build itself skip type errors, so this step is what catches them.
+      - run: pnpm typecheck
